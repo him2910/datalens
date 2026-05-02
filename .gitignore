@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Conda / venv
+env/
+venv/
+.env
+*.egg-info/
+
+# Output (generated reports — not source code)
+output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
