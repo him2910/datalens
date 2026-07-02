@@ -36,3 +36,23 @@ class DataAnalyzer:
              logger.info(f"Data loaded successfully from {self.filepath}. Shape: {self.df.shape}") 
 
     
+    def _get_overview(self) ->dict:
+        logger.info("Generating data overview")
+        return {
+            "rows":self.df.shape[0],
+            "columns":self.df.shape[1],
+            "total_cells":self.df.size,
+            "memory_kb":round(self.df.memory_usage(deep=True).sum()/1024, 2),
+        }
+    
+    def _get_dtypes(self)->list[dict]:
+        logger.info("Getting data types of each column")
+        return[
+            {
+                "column":col,
+                "dtype":str(dtype)
+            }
+            for col,dtype in self.df.dtypes.items()
+        ]
+
+    

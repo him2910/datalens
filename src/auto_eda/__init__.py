@@ -1,4 +1,4 @@
-from .analyzer import DataAnalyzer
+from .analyzer import DataAnalyzer 
 from .report import ReportGenerator
 
 __all__=['DataAnalyzer', 'ReportGenerator']
