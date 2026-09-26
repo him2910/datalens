@@ -22,6 +22,14 @@ print("\n--- MISSING ---")
 for item in results["missing"]:
     print(item)
 
-
-
-
+print("\n--- STATISTICS ---")
+# Save stats as a quick HTML file to preview
+with open("output/stats_preview.html", "w") as f:
+    f.write(f"""
+    <html>
+    <body>
+    {results['stats']}
+    </body>
+    </html>
+    """)
+print("Stats saved to output/stats_preview.html")

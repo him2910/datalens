@@ -18,7 +18,8 @@ class DataAnalyzer:
             "filepath": self.filepath,
             "overview": self._get_overview(),
             "dtypes":   self._get_dtypes(),
-            "missing":  self._get_missing()
+            "missing":  self._get_missing(),
+            "stats":    self._get_statistics(),
         }
 
         logger.info("EDA pipeline complete.")
@@ -52,7 +53,7 @@ class DataAnalyzer:
             "rows":self.df.shape[0],
             "columns":self.df.shape[1],
             "total_cells":self.df.size,
-            "memory_kb":round(self.df.memory_usage(deep=True).sum()/1024, 2),
+            "memory_kb": float(round(self.df.memory_usage(deep=True).sum() / 1024, 2)),
         }
     
     def _get_dtypes(self)->list[dict]:
@@ -76,3 +77,7 @@ class DataAnalyzer:
             for col,count in self.df.isnull().sum().items()
         ]
     
+    def _get_statistics(self) -> str:
+        logger.debug("Computing statistical summary...")
+        stats = self.df.describe().T.round(3)
+        return stats.to_html(classes="stats-table", border=0)
