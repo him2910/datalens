@@ -1,0 +1,27 @@
+import logging
+from src.auto_eda.analyzer import DataAnalyzer
+
+# Setup basic logging so we can see output
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+)
+
+# Run the analyzer
+analyzer = DataAnalyzer("https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv")
+results = analyzer.run()
+
+print("\n--- OVERVIEW ---")
+print(results["overview"])
+
+print("\n--- DTYPES ---")
+for item in results["dtypes"]:
+    print(item)
+
+print("\n--- MISSING ---")
+for item in results["missing"]:
+    print(item)
+
+
+
+

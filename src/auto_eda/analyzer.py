@@ -12,8 +12,18 @@ class DataAnalyzer:
     
     def run(self):
         logger.info(f"Starting EDA pipeline for {self.filepath}")
-
         self.load_data()
+
+        results = {
+            "filepath": self.filepath,
+            "overview": self._get_overview(),
+            "dtypes":   self._get_dtypes(),
+            "missing":  self._get_missing()
+        }
+
+        logger.info("EDA pipeline complete.")
+        return results
+        
 
 
     def load_data(self) ->None:
@@ -54,5 +64,15 @@ class DataAnalyzer:
             }
             for col,dtype in self.df.dtypes.items()
         ]
-
+    def _get_missing(self)->dict:
+        logger.info("Getting missing values")
+        total_rows=len(self.df)
+        return[
+            {
+                "column":  col,
+                "count":   int(count),
+                "percent": round((count / total_rows) * 100, 2),
+            }
+            for col,count in self.df.isnull().sum().items()
+        ]
     
